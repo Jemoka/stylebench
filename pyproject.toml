@@ -15,3 +15,13 @@ dependencies = [
     "tree-sitter-python>=0.25.0",
     "unidiff>=1.0.1",
 ]
+
+[project.optional-dependencies]
+backtest = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "torch>=2.15.0",
+    "transformers>=4.57,<5",
+]
