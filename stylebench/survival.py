@@ -18,7 +18,8 @@ from stylebench.utils import EXT_TO_LANGUAGE, resolve_revision
 
 
 def survival(hunks: list[Hunk] | None, start_revision: str, end_revision: str,
-             repo: os.PathLike | str | None = None, lang: str = "c", *, tqdm: bool = False) -> Iterator[Survival]:
+             repo: os.PathLike | str | None = None, lang: str = "c", *, tqdm: bool = False,
+             c_functions: bool = False) -> Iterator[Survival]:
     """Count referring commits for each hunk in one first-parent history walk.
 
     Tracking begins at the first successful repin in the inclusive window.
@@ -32,6 +33,7 @@ def survival(hunks: list[Hunk] | None, start_revision: str, end_revision: str,
         end_revision: Last snapshot to inspect.
         repo: Source repository. Required when discovering hunks.
         lang: Language provider to use, either "c" or "python".
+        c_functions: Discover and follow full C functions touched by any edit.
         tqdm: Display progress in commits processed.
 
     Yields:
@@ -45,6 +47,8 @@ def survival(hunks: list[Hunk] | None, start_revision: str, end_revision: str,
         subprocess.CalledProcessError: Git could not resolve or read a revision.
     """
     discover = hunks is None
+    if c_functions and lang.lower() != "c":
+        raise ValueError("Full C function discovery requires lang=c")
     if discover and repo is None:
         raise ValueError("Supply repo to discover hunks in a history window")
     if hunks == []:
@@ -92,10 +96,10 @@ def survival(hunks: list[Hunk] | None, start_revision: str, end_revision: str,
                     records[i] = Survival(hunk=pin, repo=repo, start=commit)
                     tracking[i] = pin
             if surviving or discover:
-                changed = {span(h): h for group in parse(commit, repo) for h in group
+                changed = {span(h): h for group in parse(commit, repo, c_functions=c_functions) for h in group
                            if Path(h.path).suffix in extensions}
             if surviving:
-                before = (h for group in parse(parent, repo, base_revision=commit) for h in group)
+                before = (h for group in parse(parent, repo, base_revision=commit, c_functions=c_functions) for h in group)
                 enclosing = defaultdict(list)
                 for unit in chain(changed.values(), before):
                     enclosing[unit.revision, unit.path].append(unit)
