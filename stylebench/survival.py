@@ -4,7 +4,7 @@ import os
 import subprocess
 from collections import defaultdict
 from collections.abc import Iterator
-from itertools import chain
+from itertools import chain, count
 from operator import attrgetter
 from pathlib import Path
 
@@ -17,7 +17,7 @@ from stylebench.parse import parse
 from stylebench.utils import EXT_TO_LANGUAGE, resolve_revision
 
 
-def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
+def survival(hunks: list[Hunk] | None, start_revision: str, end_revision: str,
              repo: os.PathLike | str | None = None, lang: str = "c", *, tqdm: bool = False) -> Iterator[Survival]:
     """Count referring commits for each hunk in one first-parent history walk.
 
@@ -26,10 +26,11 @@ def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
     Neither the first sighting nor the death commit earns a tick.
 
     Args:
-        hunks: Pinned callees to look for, all from the same repository.
+        hunks: Pinned callees to look for, or None to discover changed function
+            and method hunks as each commit is visited.
         start_revision: First snapshot to inspect, even if some hunks are absent.
         end_revision: Last snapshot to inspect.
-        repo: Source repository. Defaults to the repository on the hunks.
+        repo: Source repository. Required when discovering hunks.
         lang: Language provider to use, either "c" or "python".
         tqdm: Display progress in commits processed.
 
@@ -43,8 +44,12 @@ def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
             start is outside the end revision's first-parent history.
         subprocess.CalledProcessError: Git could not resolve or read a revision.
     """
-    if not hunks:
+    discover = hunks is None
+    if discover and repo is None:
+        raise ValueError("Supply repo to discover hunks in a history window")
+    if hunks == []:
         return
+    hunks = hunks or []
     repo = hunks[0].repo if repo is None else Path(repo).resolve()
     extensions = {ext for ext, grammar in EXT_TO_LANGUAGE.items() if grammar.name == lang.lower()}
     for hunk in hunks:
@@ -64,6 +69,7 @@ def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
 
     span = attrgetter("path", "start_byte", "end_byte")
     tracking = dict(enumerate(hunks))
+    indices = count(len(hunks))
     records: dict[int, Survival] = {}
     commits = [start, *(entry.split()[0] for entry in history)]
     parent = start
@@ -85,8 +91,10 @@ def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
                 elif pin is not None:
                     records[i] = Survival(hunk=pin, repo=repo, start=commit)
                     tracking[i] = pin
+            if surviving or discover:
+                changed = {span(h): h for group in parse(commit, repo) for h in group
+                           if Path(h.path).suffix in extensions}
             if surviving:
-                changed = {span(h): h for group in parse(commit, repo) for h in group}
                 before = (h for group in parse(parent, repo, base_revision=commit) for h in group)
                 enclosing = defaultdict(list)
                 for unit in chain(changed.values(), before):
@@ -104,11 +112,18 @@ def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
                 for caller in changed.values():
                     if called == wanted:
                         break
-                    if Path(caller.path).suffix in extensions:
-                        called.update(wanted.intersection(map(span, provider.provide(caller))))
+                    called.update(wanted.intersection(map(span, provider.provide(caller))))
                 for i, pin in surviving.items():
                     if span(pin) in called:
                         records[i].number += 1
+
+            if discover:
+                # A new version enters after this commit's calls have been counted.
+                for hunk in changed.values():
+                    if hunk.scope in (Scope.FUNCTION, Scope.METHOD):
+                        i = next(indices)
+                        tracking[i] = hunk
+                        records[i] = Survival(hunk=hunk, repo=repo, start=commit)
 
             progress.update()
             for i in sorted(ended):
@@ -116,7 +131,7 @@ def survival(hunks: list[Hunk], start_revision: str, end_revision: str,
                 record.end = commit
                 del tracking[i]
                 yield record
-            if not tracking:
+            if not discover and not tracking:
                 break
             parent = commit
 
