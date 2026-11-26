@@ -1,0 +1,17 @@
+[project]
+name = "stylebench"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "chz>=0.4.0",
+    "pydantic>=2.14.4",
+    "python-lsp-jsonrpc>=1.1.2",
+    "rich>=15.0.0",
+    "tqdm>=4.70.1",
+    "tree-sitter>=0.27.0",
+    "tree-sitter-c>=0.24.2",
+    "tree-sitter-python>=0.25.0",
+    "unidiff>=1.0.1",
+]
