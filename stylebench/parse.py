@@ -7,15 +7,20 @@ import os
 import subprocess
 from itertools import groupby
 from pathlib import Path
+from typing import Literal
 
-from tree_sitter import Parser
+from tree_sitter import Parser, Query, QueryCursor
 from unidiff import PatchSet
 
 from stylebench.ast import Hunk, HunkSet
 from stylebench.utils import EXT_TO_LANGUAGE, line_offsets, read_blobs, resolve_revision
 
 
-def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None = None) -> list[HunkSet]:
+HunkGranularity = Literal["syntax", "function"]
+
+
+def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None = None,
+          granularity: HunkGranularity = "syntax") -> list[HunkSet]:
     """Group changed units in revision, comparing to its first parent or an explicit base.
 
     Args:
@@ -23,6 +28,10 @@ def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None =
         repo: Path to the source repository.
         base_revision: Revision to compare against. By default, use the first
             parent, or the empty tree for a root commit.
+        granularity: With "syntax", return the enclosing syntax units for each
+            diff hunk. With "function", return entire function or method
+            definitions intersected by the changed lines, including edits to
+            statements inside the definition.
 
     Returns:
         One group per Git diff hunk in supported files present at revision,
@@ -32,6 +41,8 @@ def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None =
         subprocess.CalledProcessError: Git could not resolve a revision or
             read its diff or source.
     """
+    if granularity not in ("syntax", "function"):
+        raise ValueError(f"Unknown hunk granularity {granularity!r}")
     repo = Path(repo).resolve()
     commit = resolve_revision(repo, revision)
     flags = ["--patch", "--no-color", "--no-ext-diff", "--no-textconv"]
@@ -52,6 +63,12 @@ def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None =
         root = Parser(language).parse(source).root_node
         offsets = line_offsets(source)
 
+        if granularity == "function":
+            cursor = QueryCursor(Query(language, "(function_definition) @body"))
+            definitions = [
+                body.parent if body.parent and body.parent.type == "decorated_definition" else body
+                for body in cursor.captures(root).get("body", [])
+            ]
         for change in file:
             row = change.target_start - 1 if change.target_length else change.target_start
             ranges = []
@@ -63,7 +80,9 @@ def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None =
                     continue
                 end = min(offsets[row], len(source))
                 region = source[start:end]
-                if region.strip():
+                if granularity == "function":
+                    ranges.append((start, end))
+                elif region.strip():
                     ranges.append((end - len(region.lstrip()), start + len(region.rstrip())))
                 elif start == end:
                     ranges.append((start, end))
@@ -71,6 +90,11 @@ def parse(revision: str, repo: os.PathLike | str, *, base_revision: str | None =
             group: HunkSet = []
             hunks.append(group)
             if not ranges:
+                continue
+            if granularity == "function":
+                for body in definitions:
+                    if any(left < body.end_byte and right > body.start_byte for left, right in ranges):
+                        group.append(Hunk.from_range(body, body.start_byte, body.end_byte, file.path, repo, commit))
                 continue
             start, end = ranges[0][0], ranges[-1][1]
             node = root.named_descendant_for_byte_range(start, end) or root
