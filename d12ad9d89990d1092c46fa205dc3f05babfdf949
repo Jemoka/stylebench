@@ -22,6 +22,30 @@
       },
       "revId": "d12ad9d89990d1092c46fa205dc3f05babfdf949",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f36aa99_5278b613",
+        "filename": "stylebench/survival.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-11-27T03:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6644acd_92aa57de",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "d12ad9d89990d1092c46fa205dc3f05babfdf949",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
