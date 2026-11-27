@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49cefc9_3e2e4f2f",
+        "filename": "stylebench/analysis/fit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-11-27T06:06:35Z",
+      "side": 1,
+      "message": "The FFmpeg survival wager closed YES under its original positive-gain rule. The fresh 2019 result was inconclusive under the stricter interval rule. This fitting change remains open for revision. Closure record and matched backtest: https://github.com/doowacky/stylebench/blob/f8341d22ba6576382deac8942d4715c146d35721/bets/Nov262026-ffmpeg_survival.org",
+      "revId": "e0fb3ef0b863dc0dca48dd0b2c3a6940b89fdd57",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
