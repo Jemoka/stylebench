@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from stylebench.analysis.revision import RevisionVerifier
 from stylebench.analysis.featurize import Featurizer
 from stylebench.analysis.featurize.featurizers import CFunctionSource, DirectCallerCount, FileChurn
 from stylebench.lsp.c import CUsageProvider
@@ -53,6 +54,11 @@ int b(void) {
             original, revised = [r for r in records if r.hunk.code.startswith("int target")]
             self.assertEqual((original.start, original.number, original.end), (start, 3, end))
             self.assertEqual((revised.start, revised.number, revised.end), (end, 0, None))
+            verify = RevisionVerifier()
+            self.assertTrue(verify(original.hunk, end))
+            self.assertFalse(verify(original.hunk, git("rev-parse", end + "^")))
+            removed = commit("int different(void) { return 7; }")
+            self.assertFalse(verify(revised.hunk, removed))
             with CUsageProvider(repo) as provider:
                 featurize = Featurizer(DirectCallerCount(provider), FileChurn(), CFunctionSource())
                 data = featurize(original.hunk)
