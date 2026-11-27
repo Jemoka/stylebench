@@ -57,7 +57,7 @@ class DirectCallerCount(FeaturizationEngine[int]):
                 if caller is None or (path, caller.start_byte) in callers:
                     continue
                 site = hunk.model_copy(update=dict(path=path, start_byte=ident.start_byte,
-                                                   end_byte=ident.end_byte, code=ident.text.decode()))
+                                                   end_byte=ident.end_byte, code=ident.text.decode(errors="surrogateescape")))
                 if any((target.path, target.start_byte, target.end_byte) ==
                        (hunk.path, hunk.start_byte, hunk.end_byte) for target in self._provider.provide(site)):
                     callers.add((path, caller.start_byte))

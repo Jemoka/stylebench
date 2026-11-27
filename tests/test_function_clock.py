@@ -20,7 +20,7 @@ class FunctionClockTest(unittest.TestCase):
                 return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
 
             def commit(source):
-                (repo / "example.c").write_text(source)
+                (repo / "example.c").write_bytes(b"/* legacy byte: \xe4 */\n" + source.encode())
                 git("add", ".")
                 git("commit", "-qm", "snapshot")
                 return git("rev-parse", "HEAD")

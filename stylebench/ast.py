@@ -95,7 +95,7 @@ class Hunk(BaseModel):
             node = node.parent
 
         return cls(
-            scope=scope, code=node.text.decode(), path=path, repo=repo, revision=revision,
+            scope=scope, code=node.text.decode(errors="surrogateescape"), path=path, repo=repo, revision=revision,
             start_byte=node.start_byte, end_byte=node.end_byte,
         )
 
