@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from stylebench.analysis.clock_trace import CommitHistory, VersionTrace, replay
 from stylebench.analysis.revision import RevisionVerifier
 from stylebench.analysis.featurize import Featurizer
 from stylebench.analysis.featurize.featurizers import CFunctionSource, DirectCallerCount, FileChurn
@@ -40,12 +41,13 @@ int b(void) {
 }
 """
             start = commit(source)
+            caller_commits = []
             source = source.replace("return target()", "return 1 + target()")
-            commit(source)
+            caller_commits.append(commit(source))
             source = source.replace("return 1 + target()", "return 2 + target()")
-            commit(source)
+            caller_commits.append(commit(source))
             source = source.replace("return 2 + target()", "return 3 + target()")
-            commit(source)
+            caller_commits.append(commit(source))
             end = commit(source.replace("return 1;", "return 4;"))
             self.assertEqual([hunk.code for group in parse(end, repo) for hunk in group], ["return 4;"])
             functions = [hunk.code for group in parse(end, repo, granularity="function") for hunk in group]
@@ -54,6 +56,12 @@ int b(void) {
             original, revised = [r for r in records if r.hunk.code.startswith("int target")]
             self.assertEqual((original.start, original.number, original.end), (start, 3, end))
             self.assertEqual((revised.start, revised.number, revised.end), (end, 0, None))
+            history = CommitHistory(repo, start, end)
+            archived = dict(start=start, end=end, cutoff=end, byte=original.hunk.start_byte,
+                            path=original.hunk.path, code=original.hunk.code)
+            trace = VersionTrace(archived, repo, history)
+            replay(repo, history, [trace])
+            self.assertEqual(trace.ticks, caller_commits)
             verify = RevisionVerifier()
             self.assertTrue(verify(original.hunk, end))
             self.assertFalse(verify(original.hunk, git("rev-parse", end + "^")))
