@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a4dc40_da8c8798",
+        "filename": "stylebench/analysis/clock_trace.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-11-27T06:37:15Z",
+      "side": 1,
+      "message": "The replay recovered the archived caller-change counts for all 288 versions across nine FFmpeg years. One 2022 version required the exhaustive pass. Wager and evidence: https://github.com/doowacky/stylebench/blob/6c84ea468d7735e192db9aa4e91004ff67671e7f/bets/Nov262026-ffmpeg_clocks.org",
+      "revId": "45ee4b8e1c5820696f6ccf5099d116ae15c1151c",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
