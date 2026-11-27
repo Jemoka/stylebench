@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113e7a5a_aabb645b",
+        "filename": "stylebench/analysis/evaluate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-11-27T05:50:40Z",
+      "side": 1,
+      "message": "The matched chronological backtest compares 144 earlier and later pairs across the same 51 FFmpeg files. Metadata gained 0.071 nats per test version (95% file-bootstrap interval 0.023 to 0.130). The larger frozen fit evaluated on the same versions gained 0.052 (−0.072 to 0.183). The matched estimates, figure and reproduction inputs are in the wager record. https://github.com/doowacky/stylebench/blob/a105ccc93870cd47c965597b37baec5be0286a9d/bets/Nov262026-ffmpeg_survival.org",
+      "revId": "82fd30dbd9db7c4878b6b3ef3c346fa350b8c9de",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
