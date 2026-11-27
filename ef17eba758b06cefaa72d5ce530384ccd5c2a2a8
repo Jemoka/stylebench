@@ -16,6 +16,23 @@
       "message": "With Metadata, caller changes scored −2.106 and elapsed days −2.048 nats per test version. The paired difference was −0.058 [−0.096, −0.024]. Independent verification reproduced all 2,592 per-version scores. Wager and evidence: https://github.com/doowacky/stylebench/blob/6c84ea468d7735e192db9aa4e91004ff67671e7f/bets/Nov262026-ffmpeg_clocks.org",
       "revId": "ef17eba758b06cefaa72d5ce530384ccd5c2a2a8",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2234ead_7dfd9a0f",
+        "filename": "stylebench/analysis/daily_clock.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-11-27T06:48:28Z",
+      "side": 1,
+      "message": "The wager owner closed the corrected survival-clock comparison YES. The linked record and figure compare the original hazard fit on caller-changing commits and elapsed days. The daily forecast using age as an input is archived separately. https://github.com/doowacky/stylebench/blob/f017c68b4494d1ea0d6348a093b40ea23d2465c6/bets/Nov262026-ffmpeg_clocks.org",
+      "revId": "ef17eba758b06cefaa72d5ce530384ccd5c2a2a8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
