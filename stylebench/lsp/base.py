@@ -205,15 +205,17 @@ class UsageProvider(ABC):
         if not path.is_relative_to(self._workspace):
             raise ValueError(f"Hunk path is outside the checkout: {hunk.path}")
         source = path.read_bytes()
-        if source[hunk.start_byte:hunk.end_byte] != hunk.code.encode():
+        if source[hunk.start_byte:hunk.end_byte] != hunk.code.encode(errors="surrogateescape"):
             raise ValueError(f"Hunk does not match the checked-out source at {hunk.path}:{hunk.start_byte}")
 
         document = {"uri": path.as_uri()}
         if self._opened != (self._endpoint, path, source):
             if self._opened and self._opened[0] is self._endpoint:
                 self._endpoint.notify("textDocument/didClose", {"textDocument": {"uri": self._opened[1].as_uri()}})
+            # Preserve clangd's UTF-8 byte columns when a historical comment contains legacy bytes.
+            document_text = source.decode(errors="surrogateescape").encode(errors="replace").decode()
             self._endpoint.notify("textDocument/didOpen", {"textDocument": {
-                **document, "languageId": self.language_id, "version": 1, "text": source.decode(),
+                **document, "languageId": self.language_id, "version": 1, "text": document_text,
             }})
             self._root = self._parser.parse(source).root_node
             self._opened = (self._endpoint, path, source)
@@ -232,7 +234,7 @@ class UsageProvider(ABC):
                 continue
             row, column = node.start_point
             if self.character_columns:
-                column = len(lines[path][row][:column].decode())
+                column = len(lines[path][row][:column].decode(errors="surrogateescape"))
             locations = self._endpoint.request("textDocument/definition", {
                 "textDocument": document, "position": {"line": row, "character": column},
             }).result(timeout=30)
@@ -252,7 +254,7 @@ class UsageProvider(ABC):
                 start = location["range"]["start"]
                 row, column = start["line"], start["character"]
                 if self.character_columns:
-                    column = len(lines[target][row].decode()[:column].encode())
+                    column = len(lines[target][row].decode(errors="surrogateescape")[:column].encode(errors="surrogateescape"))
                 point = (row, column)
                 name = roots[target].named_descendant_for_point_range(point, point)
                 if name is None or name.type != "identifier":

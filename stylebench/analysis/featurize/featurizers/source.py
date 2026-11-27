@@ -50,7 +50,7 @@ class CFunctionSource(FeaturizationEngine[SourceFeatures]):
             complexity=1 + len(QueryCursor(self._branches).captures(body).get("branch", [])),
             subsystem=Path(hunk.path).parts[0],
             position=before.count(b"\n") / max(1, len(source.splitlines())),
-            code=hunk.code,
+            code=source[hunk.start_byte:hunk.end_byte].decode(errors="replace"),
             before=b"\n".join(before.splitlines()[-16:]).decode(errors="replace"),
             after=b"\n".join(after.splitlines()[:16]).decode(errors="replace"),
         )

@@ -90,7 +90,7 @@ class Diff:
         row = bisect_right(rows, hunk.start_byte) - 1
         column = hunk.start_byte - rows[row]
         new_row = row
-        code = hunk.code.encode()
+        code = hunk.code.encode(errors="surrogateescape")
         for edit in patch:
             first = edit.source_start - int(edit.source_length > 0)
             if first + edit.source_length <= row:

@@ -27,7 +27,7 @@ class RevisionVerifier:
 
     def __call__(self, hunk: Hunk, stop: str) -> bool:
         snapshots = []
-        original = hunk.code.encode()
+        original = hunk.code.encode(errors="surrogateescape")
         for rev in (stop + "^", stop):
             key = f"{rev}:{hunk.path}"
             source = subprocess.run(["git", "cat-file", "blob", key], cwd=hunk.repo,
