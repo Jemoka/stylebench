@@ -36,7 +36,7 @@ class Hazard:
             # Half an endpoint and half a surviving tick keep empty-band hazards finite.
             loss = (survived * np.logaddexp(0, logits) + deaths * np.logaddexp(0, -logits)).sum()
             loss += 0.5 * (np.logaddexp(0, intercepts) + np.logaddexp(0, -intercepts)).sum()
-            loss += 0.5 * self.penalty * (weights @ weights)
+            loss += 0.5 * ((self.penalty * weights) @ weights)
             grad = np.r_[errors.sum(axis=0) + expit(intercepts) - 0.5,
                          features.T @ errors.sum(axis=1) + self.penalty * weights]
             return loss, grad
