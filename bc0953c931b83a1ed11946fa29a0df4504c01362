@@ -16,6 +16,23 @@
       "message": "On the 2018–2022 pilot, direct BT gained 0.0058 nats per pair over pooled raw survival on 91 pairs from 21 files (paired 95% interval −0.0105 to +0.0284). The record includes all three fits and the verified pair scores. https://github.com/doowacky/stylebench/blob/fa5cffcaf18aacc82dde1cc5365cc28036065875/bets/Nov292026-ffmpeg_same_place_bt.org",
       "revId": "bc0953c931b83a1ed11946fa29a0df4504c01362",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5373b99f_392bc008",
+        "filename": "stylebench/analysis/same_place_pairs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-11-30T04:13:42Z",
+      "side": 1,
+      "message": "Fresh historical confirmation used frozen all-training weights on 1,266 same-function pairs from 64 files. BT minus pooled raw was +0.0047 nats per pair (95% interval −0.0014 to +0.0225). The earlier held-back training difference was −0.0222 (−0.0452 to +0.0025). The record includes the independent verification and the training-only capacity comparison. https://github.com/doowacky/stylebench/blob/441b2a1cee27d6f8ec6b011b665439e8dec66cf7/bets/Nov292026-ffmpeg_same_place_bt.org",
+      "revId": "bc0953c931b83a1ed11946fa29a0df4504c01362",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
