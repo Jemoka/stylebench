@@ -2,6 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from threading import local
 
 from clang.cindex import CursorKind, Index, TranslationUnit, TranslationUnitLoadError
 
@@ -21,9 +22,11 @@ class _TranslationUnit:
 class CallResolver:
     """Resolve a snapshot's call sites, reusing unaffected translation units between commits."""
 
-    def __init__(self, workspace: Path):
+    def __init__(self, workspace: Path, *, map_units=map):
         self._workspace = workspace
-        self._index = Index.create()
+        self._map_units = map_units
+        self._thread = local()
+        self._thread.index = Index.create()
         self._units = {}
 
     def resolve(self, snapshot: SnapshotFiles, versions: dict, change: SnapshotChange) -> dict:
@@ -31,12 +34,14 @@ class CallResolver:
         units = {p for p in snapshot.files if Path(p).suffix in (".c", ".h")}
         for path in self._units.keys() - units:
             del self._units[path]
+        pending = []
         for path in sorted(units):
             previous = self._units.get(path)
             if (previous and path not in change.paths and not change.added_files
                     and not change.paths.intersection(previous.includes)):
                 continue
-            self._units[path] = self._parse_unit(path)
+            pending.append(path)
+        self._units.update(zip(pending, self._map_units(self._parse_unit, pending), strict=True))
         names = {(path, v.definition.name_at): v.lineage for (path, _), v in versions.items()}
         by_usr, sites = defaultdict(set), defaultdict(list)
         for unit, parsed in sorted(self._units.items()):
@@ -68,9 +73,13 @@ class CallResolver:
     def _parse_unit(self, path: str) -> _TranslationUnit:
         if path.startswith("./"):
             return _TranslationUnit(set(), {}, {}, [(4, "non-UTF-8 Git path cannot be passed to libclang")])
+        if not hasattr(self._thread, "index"):
+            self._thread.index = Index.create()
         try:
-            tu = self._index.parse(str(self._workspace / path), args=["-x", "c", "-std=gnu11", "-I", str(self._workspace)],
-                                  options=TranslationUnit.PARSE_INCOMPLETE)
+            tu = self._thread.index.parse(
+                str(self._workspace / path), args=["-x", "c", "-std=gnu11", "-I", str(self._workspace)],
+                options=TranslationUnit.PARSE_INCOMPLETE,
+            )
         except TranslationUnitLoadError:
             return _TranslationUnit(set(), {}, {}, [(4, "translation unit could not be loaded")])
         includes = set()

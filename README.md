@@ -1,6 +1,6 @@
 # Stylebench
 
-`ingest` takes local Git repositories and yields lists of JSON-serializable commit records. It pins HEAD once per repository and walks its first parents from oldest to newest. Each batch belongs to one repository. With multiple workers, batches from different repositories may interleave.
+`ingest` takes local Git repositories and yields lists of JSON-serializable commit records. It pins HEAD once per repository and walks its first parents from oldest to newest. Each batch belongs to one repository. With multiple workers, batches from different repositories may interleave. When there are fewer repositories than workers, each repository can use its share of the worker budget to parse changed translation units concurrently before emitting the next commit.
 
 ```python
 import json

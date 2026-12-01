@@ -1,5 +1,7 @@
 """Replay one repository with iter_commit_rows(RepositoryHistory.pin(folder))."""
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -12,13 +14,18 @@ from .repository import RepositoryHistory
 from .snapshot import SnapshotFiles
 
 
-def iter_commit_rows(history: RepositoryHistory) -> Iterator[dict]:
+def iter_commit_rows(history: RepositoryHistory, *, parallelism: int = 1) -> Iterator[dict]:
     """Yield one JSON-serializable row per commit, materializing the baseline on the first row."""
     archive_id = manifest(history)["archive_id"]
-    with TemporaryDirectory(prefix="stylebench-ingest-") as directory, open_blob_reader(history.folder) as read:
+    with (
+        TemporaryDirectory(prefix="stylebench-ingest-") as directory,
+        open_blob_reader(history.folder) as read,
+        ThreadPoolExecutor(max_workers=parallelism) as workers,
+    ):
         workspace = Path(directory).resolve()
         snapshot = SnapshotFiles(workspace, read)
-        resolver = CallResolver(workspace)
+        map_units = partial(workers.map, buffersize=parallelism) if parallelism > 1 else map
+        resolver = CallResolver(workspace, map_units=map_units)
         versions, references = {}, {}
 
         for seq, (commit, tree, date, parents) in enumerate(history.commits()):

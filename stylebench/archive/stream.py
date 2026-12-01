@@ -21,16 +21,20 @@ def ingest(folders: Iterable[str | os.PathLike | RepositoryHistory], parallelism
     histories = [f if isinstance(f, RepositoryHistory) else RepositoryHistory.pin(f) for f in folders]
     if len({h.repo for h in histories}) != len(histories):
         raise ValueError("repository names must be distinct")
+    if not histories:
+        return
+    repo_workers = min(parallelism, len(histories))
+    unit_workers = parallelism // repo_workers
     pending = iter(histories)
     active = {}
-    with ThreadPoolExecutor(max_workers=parallelism) as workers:
+    with ThreadPoolExecutor(max_workers=repo_workers) as workers:
         try:
             while True:
-                while len(active) < parallelism:
+                while len(active) < repo_workers:
                     history = next(pending, None)
                     if history is None:
                         break
-                    stream = iter_commit_rows(history)
+                    stream = iter_commit_rows(history, parallelism=unit_workers)
                     batches = batched(stream, batch_size)
                     active[workers.submit(next, batches, None)] = stream, batches
                 if not active:

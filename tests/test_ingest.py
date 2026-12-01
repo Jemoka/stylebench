@@ -55,6 +55,7 @@ class IngestTest(unittest.TestCase):
         git(self.repo, "merge", "-q", "--no-ff", "side", "-m", "merge")
         (self.repo / "main.c").write_text("dirty user checkout")
         rows = [r for batch in ingest([self.repo], 1, batch_size=2) for r in batch]
+        self.assertEqual(rows, [r for batch in ingest([self.repo], 4) for r in batch])
         if cursors._collect is not None:
             with patch.object(cursors, "_collect", None):
                 self.assertEqual(rows, [r for batch in ingest([self.repo], 1) for r in batch])
