@@ -29,7 +29,9 @@ class CallerClock:
     """Resolve same-file definitions first, then unique external definitions."""
     windows = (16, 64, 256, 1024, 4096)
 
-    def __init__(self, database):
+    def __init__(self, database, *, trace_ticks=False):
+        self.trace_ticks = trace_ticks
+        self.tick_callers = {}
         self.db = sqlite3.connect(database)
         self.active = {}
         self.externals = defaultdict(set)
@@ -120,11 +122,14 @@ class CallerClock:
         for key, source in newborn.items():
             self.introduce(key,source,seq)
         referenced = set()
+        self.tick_callers = {}
         for key, source in newborn.items():
             for name in source[5]:
                 target = self.target(key[0], name)
                 if target is not None:
                     referenced.add(target)
+                    if self.trace_ticks and target not in newborn:
+                        self.tick_callers.setdefault(target, set()).add(key)
         features = {}
         for path, offsets in requested.items():
             for offset in offsets:
