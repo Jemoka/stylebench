@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa5f116_19af8417",
+        "filename": "stylebench/analysis/caller_arrival_curve.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T17:53:49Z",
+      "side": 1,
+      "message": "The first eight commits had 16.45 times the caller activity per observed version-commit of ages above 2,048 [12.50, 22.67]. Mainline accuracy of the standalone competing-process model rose from 65.81% to 72.39%. The registered mixture gain was 1.14 points [−1.18, +3.53], so the wager resolved NO. https://github.com/doowacky/stylebench/blob/aadb2ff167bbf6186375e0982da2002aa13f87b0/bets/Dec012026-ffmpeg_caller_arrival_age.org",
+      "revId": "1511056cbeb903f3d6a5f2befdeb23a5c9067d49",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
