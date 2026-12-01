@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9c71bb_05274aa9",
+        "filename": "stylebench/analysis/uncertain_comparison.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T19:42:17Z",
+      "side": 1,
+      "message": "The frozen selector produced 2,199 native FFmpeg judgments. On 196 uncertain mainline test pairs in 73 files, the original forecast reached 56.69% and the half-weight 32B blend 49.76%. Calibration on 546 earlier pairs reached 57.37% against 57.83% for its matched control. Both wagers resolved NO. Results and paired file intervals: https://github.com/doowacky/stylebench/blob/807bfdd06a7dcea224110107cc171aa8b32f14b0/bets/Dec012026-ffmpeg_native_uncertain_judgments.org",
+      "revId": "26aa6ef2cf58632ec25c870b77554ae6b89c0463",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
