@@ -15,3 +15,8 @@ dependencies = [
     "tree-sitter-python>=0.25.0",
     "unidiff>=1.0.1",
 ]
+
+[project.optional-dependencies]
+analysis = [
+    "numpy>=2.5.5",
+]
