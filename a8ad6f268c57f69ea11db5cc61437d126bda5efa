@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46e27c3_1081a74a",
+        "filename": "stylebench/analysis/score_placement.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T17:23:59Z",
+      "side": 1,
+      "message": "Removing pre-deployment anchors changed 28 of 3,127 mainline orders, 14 improved and 14 worsened. In the observable subset the direct ordinal probabilities gained 0.143 winner nats/pair over the original placement, but only 0.09 accuracy points. https://github.com/doowacky/stylebench/blob/0bd319306e94125516c23c5883d8773055e3c41d/bets/Dec012026-ffmpeg_deployment_order.org",
+      "revId": "a8ad6f268c57f69ea11db5cc61437d126bda5efa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
