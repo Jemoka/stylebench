@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "chz>=0.4.0",
+    "libclang>=18.1.1",
     "pydantic>=2.14.4",
     "python-lsp-jsonrpc>=1.1.2",
     "rich>=15.0.0",
@@ -15,3 +16,10 @@ dependencies = [
     "tree-sitter-python>=0.25.0",
     "unidiff>=1.0.1",
 ]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["stylebench*"]
