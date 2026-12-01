@@ -22,6 +22,21 @@ class FrozenHazard(nn.Module):
         self.register_buffer("cumulative",torch.tensor(np.r_[0.,step.cumsum()],dtype=torch.float32))
         self.register_buffer("tail",torch.tensor(-np.log1p(-tail),dtype=torch.float32))
 
+    @classmethod
+    def from_baseline(cls,cumulative,tail,origin=3):
+        """Restore the fitted curve without requiring the original training outcomes."""
+        curve=torch.as_tensor(cumulative,dtype=torch.float32)
+        rate=torch.as_tensor(tail,dtype=torch.float32)
+        if (curve.ndim!=1 or len(curve)<2 or curve[0]!=0 or not torch.isfinite(curve).all()
+                or torch.any(curve[1:]<curve[:-1]) or rate.ndim!=0 or not torch.isfinite(rate) or rate<=0):
+            raise ValueError("Invalid frozen cumulative hazard")
+        result=cls.__new__(cls)
+        nn.Module.__init__(result)
+        result.origin=origin
+        result.register_buffer("cumulative",curve)
+        result.register_buffer("tail",rate)
+        return result
+
     def exposure(self,ticks):
         age=ticks.long()-self.origin
         if torch.any(age<0):
