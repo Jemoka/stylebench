@@ -39,7 +39,7 @@ class CompetingClock:
                 gradient=np.r_[x.T@residual+self.penalty*w[:-1],residual.sum()]
                 return value,gradient
             result=minimize(objective,np.zeros(x.shape[1]+1),method="L-BFGS-B",jac=True,
-                            options=dict(maxiter=300,ftol=1e-10))
+                            options=dict(maxiter=1600,maxcor=24,ftol=1e-8,gtol=1e-4))
             if not result.success:
                 raise ValueError(result.message)
             self.weights.append(result.x)
