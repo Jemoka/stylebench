@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2831fbb_7fff6d1d",
+        "filename": "stylebench/analysis/line_history.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T17:14:31Z",
+      "side": 1,
+      "message": "The shorter replay reproduced all 150,251 earlier line feature rows. On 3,127 2014–2022 mainline pairs, adding line provenance moved file-equal accuracy from 74.27% to 74.58%, a paired +0.31 points [−1.21, +2.10]. https://github.com/doowacky/stylebench/blob/3168ffb58ce7af42032d8b04c368c08bff9cab4f/bets/Dec012026-ffmpeg_line_history.org",
+      "revId": "82067ffff00a1908fb2fe224e6a62fd7f4b01963",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
