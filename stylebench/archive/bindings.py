@@ -5,6 +5,7 @@ from pathlib import Path
 
 from clang.cindex import CursorKind, Index, TranslationUnit, TranslationUnitLoadError
 
+from .cursors import iter_reference_cursors
 from .snapshot import SnapshotChange, SnapshotFiles
 from .utils import anchor
 
@@ -78,17 +79,9 @@ class CallResolver:
             if name.is_relative_to(self._workspace):
                 includes.add(name.relative_to(self._workspace).as_posix())
         targets, calls = {}, {}
-        stack = list(tu.cursor.get_children())
-        while stack:
-            cursor = stack.pop()
-            file = cursor.location.file
-            if file is None:
-                continue
-            name = Path(file.name)
-            if not name.is_relative_to(self._workspace):
-                continue
-            rel = name.relative_to(self._workspace).as_posix()
-            if cursor.kind == CursorKind.FUNCTION_DECL and cursor.is_definition():
+        for cursor in iter_reference_cursors(tu, self._workspace):
+            rel = Path(cursor.location.file.name).relative_to(self._workspace).as_posix()
+            if cursor.kind == CursorKind.FUNCTION_DECL:
                 targets[(rel, cursor.location.offset)] = cursor.get_usr()
             if cursor.kind == CursorKind.CALL_EXPR:
                 ref = cursor.referenced
@@ -96,7 +89,6 @@ class CallResolver:
                 if ref is not None and ref.kind == CursorKind.FUNCTION_DECL:
                     target = ref.get_usr()
                 calls.setdefault((rel, cursor.extent.start.offset), set()).add(target)
-            stack.extend(cursor.get_children())
         diagnostics = sorted({(d.severity, d.spelling.replace(str(self._workspace) + "/", ""))
                               for d in tu.diagnostics if d.severity >= 3})
         return _TranslationUnit(includes, targets, calls, diagnostics)

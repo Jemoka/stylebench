@@ -3,9 +3,11 @@ import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from urllib.parse import unquote_to_bytes
 
 from stylebench import RepositoryHistory, ingest
+from stylebench.archive import cursors
 
 
 def git(repo, *args):
@@ -53,6 +55,9 @@ class IngestTest(unittest.TestCase):
         git(self.repo, "merge", "-q", "--no-ff", "side", "-m", "merge")
         (self.repo / "main.c").write_text("dirty user checkout")
         rows = [r for batch in ingest([self.repo], 1, batch_size=2) for r in batch]
+        if cursors._collect is not None:
+            with patch.object(cursors, "_collect", None):
+                self.assertEqual(rows, [r for batch in ingest([self.repo], 1) for r in batch])
         self.assertEqual([r["commit"] for r in rows], git(self.repo, "rev-list", "--first-parent", "--reverse", "HEAD").splitlines())
         self.assertEqual(rows[-1]["parents"][1], side)
         self.assertEqual(rows[7]["events"], [])
