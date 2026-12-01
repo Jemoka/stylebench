@@ -27,6 +27,16 @@ class Hunk(BaseModel):
     start_byte: int
     end_byte: int
 
+    def digest(self, level: int = 0) -> str:
+        """Return ordered source excerpts for embedding a hunk pinned at entry.
+
+        Level 0 uses the enclosing function. Level 1 adds its first-parent edit
+        and level 2 follows relationships involving that edit.
+        """
+        from stylebench.context.digest import digest
+
+        return digest(self, level)
+
     def __contains__(self, other: object) -> bool:
         """Check whether this hunk encloses another hunk in the same snapshot.
 
