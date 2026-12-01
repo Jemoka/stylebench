@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31592d0_e0d2a4fe",
+        "filename": "stylebench/analysis/peer_lifetimes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T19:14:43Z",
+      "side": 1,
+      "message": "The independent prefix check recovered every earlier feature row. On 3,127 later FFmpeg mainline pairs, including observed durations from other functions in the same patch moved accuracy from 75.26% to 75.28%. The paired gain was +0.017 percentage points [0.000, +0.050]. The lower bound reached zero and the wager resolved NO. https://github.com/doowacky/stylebench/blob/ee617dbc3b498d092a040183110dad6b88729c45/bets/Dec012026-ffmpeg_peer_lifetimes.org",
+      "revId": "ef2b3a012aef374b08c92fe1294a57e34e85ceb4",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
