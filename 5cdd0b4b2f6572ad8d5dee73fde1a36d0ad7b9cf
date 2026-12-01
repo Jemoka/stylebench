@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c32c29c_086b35aa",
+        "filename": "stylebench/analysis/history_attention.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T16:14:30Z",
+      "side": 1,
+      "message": "Development evidence for patch set 1. On 1,206 later branch pairs in 110 files, the model with earlier counts and code reached 64.8% with fixed entry utilities and 65.4% when its hazard was compared directly with the earlier count. The shared duration law reached 74.1% under each reduction. The same model and reduction comparison are documented for the two mainline development populations. https://github.com/doowacky/stylebench/blob/eb1908c930b067841258c6a2767796d53979be38/bets/Dec012026-ffmpeg_branch_forecast.org",
+      "revId": "5cdd0b4b2f6572ad8d5dee73fde1a36d0ad7b9cf",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
