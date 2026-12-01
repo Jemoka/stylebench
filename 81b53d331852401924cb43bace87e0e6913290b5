@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c6f83a_0c3857b1",
+        "filename": "stylebench/analysis/observed_revision.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T18:26:34Z",
+      "side": 1,
+      "message": "Accounting for whether a revision is observed raised later mainline order accuracy from 71.15% to 73.69% (+2.53 percentage points, 95% interval −1.03 to +6.33) and winner log probability by 0.046 nats/pair [0.002, 0.092]. Earlier revision risks were frozen. The fitted observation process gained 0.113 nats/version on mainline, but lost 0.202 on integrated branches. Results: https://github.com/doowacky/stylebench/blob/9960a4da6c4fdabce9b1c3324618688042342e53/bets/Dec012026-ffmpeg_observation_hazard.org",
+      "revId": "81b53d331852401924cb43bace87e0e6913290b5",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
