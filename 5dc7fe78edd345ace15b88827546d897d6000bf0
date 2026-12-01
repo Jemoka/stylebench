@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e88bea_a7f21e43",
+        "filename": "stylebench/analysis/predecessor_curve.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T18:57:26Z",
+      "side": 1,
+      "message": "Measured on 3,127 later FFmpeg pairs in 235 files, the common nine-bin hazard reached 75.23% file-equal order accuracy. Conditioning its shape on the previous lifetime reached 75.36%, a paired gain of 0.13 percentage points [−1.39, +1.45]. The same change improved lifetime fit by 0.00430 [0.00246, 0.00606] nats/version. Full outcome: https://github.com/doowacky/stylebench/blob/a6647c41b3561161d56ea0808350465415624d85/bets/Dec012026-ffmpeg_hazard_by_predecessor.org",
+      "revId": "5dc7fe78edd345ace15b88827546d897d6000bf0",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
