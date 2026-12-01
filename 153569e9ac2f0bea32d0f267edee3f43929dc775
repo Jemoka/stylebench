@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6b54ac_09341cb3",
+        "filename": "stylebench/analysis/ordinal_clock.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T16:39:50Z",
+      "side": 1,
+      "message": "The frozen ordinal forecast scored 78.0% on 333 branch pairs across 55 files and 70.2% on 461 new-file mainline pairs across 81 files. The original, refitted and nested history-only controls, paired uncertainty, and exact Git pairs are in the result record. https://github.com/doowacky/stylebench/blob/027accad85db9d8f3c1ee7bd3893218994922093/bets/Dec012026-ffmpeg_branch_forecast.org",
+      "revId": "153569e9ac2f0bea32d0f267edee3f43929dc775",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
