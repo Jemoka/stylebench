@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb06b876_c87ac8e3",
+        "filename": "stylebench/analysis/commit_rationale.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T18:35:02Z",
+      "side": 1,
+      "message": "Full-message context improved later FFmpeg mainline order accuracy by 1.39 percentage points over the subject-only correction [0.04, 3.14], reaching 74.96% across 3,127 pairs in 235 files. The corresponding gain was +2.82 points on branches [−1.18, +8.44]. Mainline lifetime likelihood changed by +0.0001 nats/version [−0.0013, +0.0016]. Records: https://github.com/doowacky/stylebench/blob/a507680fad8f16aaafd67d8311f7debb4aa9beb0/bets/Dec012026-ffmpeg_commit_rationale.org",
+      "revId": "f9ea3b67101afba8b26bd738768c78e2e44b7c46",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
