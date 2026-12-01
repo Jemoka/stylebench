@@ -2,7 +2,8 @@
 
 import os
 import subprocess
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import contextmanager
 from itertools import accumulate
 
 import tree_sitter_c
@@ -78,3 +79,31 @@ def read_blobs(repo: os.PathLike | str, objects: Iterable[bytes]) -> dict[bytes,
         blobs[key] = output[header_end + 1:end]
         pos = end + 1
     return blobs
+
+
+def git_output(folder: Path, *args: str) -> bytes:
+    """Read stdout from a Git command in folder, raising on failure."""
+    return subprocess.check_output(["git", *args], cwd=folder)
+
+
+@contextmanager
+def open_blob_reader(folder: Path) -> Iterator[Callable[[str], bytes]]:
+    """Keep one Git process for exact-length object reads across the history."""
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=folder, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as process:
+        def read(oid):
+            process.stdin.write(oid.encode("ascii") + b"\n")
+            process.stdin.flush()
+            header = process.stdout.readline().split()
+            if len(header) != 3 or header[:2] != [oid.encode("ascii"), b"blob"]:
+                raise ValueError(f"Expected a Git blob for {oid}")
+            size = int(header[2])
+            data = process.stdout.read(size)
+            if len(data) != size or process.stdout.read(1) != b"\n":
+                raise IOError(f"Incomplete blob {oid}")
+            return data
+        try:
+            yield read
+        finally:
+            process.stdin.close()
+            process.stdout.close()
