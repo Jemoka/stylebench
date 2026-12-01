@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd55363c_f14a7c4c",
+        "filename": "stylebench/analysis/gamma_rate.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T18:04:20Z",
+      "side": 1,
+      "message": "Retrospective FFmpeg evaluation, 3,127 mainline pairs in 235 files. Updating both function-local rates reduced accuracy from 74.57% to 73.05%. The gain was −1.53 percentage points [−4.23, +1.15]. The local caller-rate update accounted for most of the reduction. Records and paired file-bootstrap intervals are at https://github.com/doowacky/stylebench/blob/36db2c3cc4616897b356e0f59266c7e0d7a4cb2a/bets/Dec012026-ffmpeg_local_process_rates.org",
+      "revId": "b79060692342ff248defdccd2321762ccdbefdf8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
