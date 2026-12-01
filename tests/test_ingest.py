@@ -3,6 +3,7 @@ import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote_to_bytes
 
 from stylebench import RepositoryHistory, ingest
 
@@ -109,6 +110,34 @@ class IngestTest(unittest.TestCase):
         self.assertEqual(first["parents"], [])
         with self.assertRaises(ValueError):
             list(ingest([self.repo, self.repo], 2))
+
+    def test_non_utf8_git_paths_survive_json_and_renames(self):
+        self.commit(**{"bad%80.c": "int literal(void){return 1;}\n"})
+        oid = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], cwd=self.repo,
+                                      input=b"int raw(void){return 2;}\n").decode().strip()
+        # Construct the tree in the index so the fixture also works on UTF-8-only filesystems.
+        raw = b"bad\x80.c"
+        subprocess.run(["git", "update-index", "-z", "--index-info"], cwd=self.repo,
+                       input=b"100644 " + oid.encode() + b"\t" + raw + b"\0", check=True)
+        git(self.repo, "commit", "-qm", "add raw filename")
+        removal = b"0 " + b"0" * 40 + b"\t" + raw + b"\0"
+        subprocess.run(["git", "update-index", "-z", "--index-info"], cwd=self.repo,
+                       input=removal + b"100644 " + oid.encode() + b"\tfixed.c\0", check=True)
+        git(self.repo, "commit", "-qm", "rename raw filename")
+        _, added, renamed = [row for batch in ingest([self.repo], 1) for row in batch]
+        wire = added["files"][0]["after"]["path"]
+        self.assertEqual((wire, unquote_to_bytes(wire[2:])), ("./bad%80.c", raw))
+        self.assertEqual(added["events"][0]["source"]["path"], wire)
+        self.assertEqual([e["unit"] for e in added["coverage"]["resolver_errors"]], [wire])
+        self.assertEqual((renamed["files"][0]["before"]["path"], renamed["files"][0]["after"]["path"]),
+                         (wire, "fixed.c"))
+        self.assertEqual(renamed["coverage"]["resolver_errors"], [])
+        history = RepositoryHistory.pin(self.repo, start=added["commit"], tip=added["commit"])
+        baseline, = [row for batch in ingest([history], 1) for row in batch]
+        names = {e["source"]["path"]: e["source"]["name"] for e in baseline["events"]
+                 if e["op"] == "present_at_start"}
+        self.assertEqual(names, {"bad%80.c": "literal", wire: "raw"})
+        json.dumps([added, renamed], ensure_ascii=False).encode("utf-8")
 
     def test_move_blob_anchors_and_indirect_call(self):
         self.commit(**{"old.c": "int f(int (*fn)(void)){return fn();}\n"})

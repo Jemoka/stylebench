@@ -1,10 +1,19 @@
 """Read the Git file deltas for one archive row."""
-import os
 import re
 from collections.abc import Callable, Iterator
 from pathlib import Path
+from urllib.parse import quote_from_bytes
 
 from stylebench.utils import git_output
+
+
+def _git_path(raw: bytes) -> str:
+    """Use ./ plus percent-encoded Git bytes for a path outside UTF-8."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        # Git trees cannot contain a literal '.' component, so the marker is unambiguous.
+        return "./" + quote_from_bytes(raw)
 
 
 def iter_file_deltas(folder: Path, parent: str | None, commit: str,
@@ -15,7 +24,7 @@ def iter_file_deltas(folder: Path, parent: str | None, commit: str,
         for entry in raw.split(b"\0")[:-1]:
             header, path = entry.split(b"\t", 1)
             mode, _, oid = header.decode("ascii").split()
-            after = dict(path=os.fsdecode(path), mode=mode, oid=oid)
+            after = dict(path=_git_path(path), mode=mode, oid=oid)
             yield dict(before=None, after=after, ranges=_changed_ranges(folder, None, after, read_blob))
         return
     raw = git_output(folder, "diff-tree", "-r", "--no-commit-id", "--raw", "--no-abbrev", "-M",
@@ -23,8 +32,8 @@ def iter_file_deltas(folder: Path, parent: str | None, commit: str,
     fields = iter(raw.split(b"\0")[:-1])
     for header in fields:
         oldmode, newmode, old, new, status = header[1:].decode("ascii").split()
-        src = os.fsdecode(next(fields))
-        dst = os.fsdecode(next(fields)) if status.startswith("R") else src
+        src = _git_path(next(fields))
+        dst = _git_path(next(fields)) if status.startswith("R") else src
         before = dict(path=src, mode=oldmode, oid=old) if oldmode != "000000" else None
         after = dict(path=dst, mode=newmode, oid=new) if newmode != "000000" else None
         yield dict(before=before, after=after, ranges=_changed_ranges(folder, before, after, read_blob))

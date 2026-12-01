@@ -38,7 +38,8 @@ class SnapshotFiles:
         for a, b in changes:
             if a and a["mode"].startswith("100"):
                 path = self.workspace / a["path"]
-                if not b or b["path"] != a["path"] or not b["mode"].startswith("100"):
+                removed = not b or b["path"] != a["path"] or not b["mode"].startswith("100")
+                if removed and not a["path"].startswith("./"):
                     path.unlink()
                     while path.parent != self.workspace and not any(path.parent.iterdir()):
                         path.parent.rmdir()
@@ -51,9 +52,10 @@ class SnapshotFiles:
             path = self.workspace / b["path"]
             if not path.is_relative_to(self.workspace) or ".." in Path(b["path"]).parts:
                 raise ValueError(f"Unsafe Git path: {b['path']!r}")
-            added |= not path.exists()
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(self.read(b["oid"]))
+            if not b["path"].startswith("./"):
+                added |= not path.exists()
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(self.read(b["oid"]))
             self.files[b["path"]] = b
             if path.suffix in (".c", ".h"):
                 self.syntax[b["path"]] = self._parse_blob(b["oid"])

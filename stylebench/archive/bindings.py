@@ -65,6 +65,8 @@ class CallResolver:
                 for path, unit in sorted(self._units.items()) for level, message in unit.diagnostics]
 
     def _parse_unit(self, path: str) -> _TranslationUnit:
+        if path.startswith("./"):
+            return _TranslationUnit(set(), {}, {}, [(4, "non-UTF-8 Git path cannot be passed to libclang")])
         try:
             tu = self._index.parse(str(self._workspace / path), args=["-x", "c", "-std=gnu11", "-I", str(self._workspace)],
                                   options=TranslationUnit.PARSE_INCOMPLETE)
