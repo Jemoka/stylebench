@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f3f430_86d557bd",
+        "filename": "stylebench/analysis/cox.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T19:48:32Z",
+      "side": 1,
+      "message": "Closed the baseline-first wager from the archived run at this revision. On the primary 1,266 pairs in 64 files, the frozen baseline scored 52.13% and the profiled baseline 51.90%. The paired difference was +0.24 percentage points (95% file-bootstrap interval −0.48 to +0.81), yielding an inconclusive verdict. The results and training hashes are linked in https://github.com/doowacky/stylebench/blob/76a01a85c21840ade66f1e8010ea47cf7fc97736/bets/Nov302026-ffmpeg_base_hazard.org",
+      "revId": "8f4fe1db7a925014dfc6811de34d7232642a7007",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
