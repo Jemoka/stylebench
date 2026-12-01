@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ac14e8_e206870b",
+        "filename": "stylebench/analysis/order_mixture.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T16:39:49Z",
+      "side": 1,
+      "message": "The frozen history-plus-code mixture scored 70.6% on 1,948 held-out pairs across 104 files. The paired accuracy change over the 73.4% history mixture was −2.8 percentage points [−8.2, +2.4]. Predictions were published before scoring. https://github.com/doowacky/stylebench/blob/027accad85db9d8f3c1ee7bd3893218994922093/bets/Dec012026-ffmpeg_unseen_functions.org",
+      "revId": "edc3954568a0971c0dafc39511389ed97eccb123",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
