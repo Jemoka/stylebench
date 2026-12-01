@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee27f217_042d62ef",
+        "filename": "stylebench/analysis/anchored_hazard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T18:19:16Z",
+      "side": 1,
+      "message": "Held-out FFmpeg lifetime likelihood improved by 0.131 nats/version [0.100, 0.173] over the shared curve on 9,683 mainline versions. Given the code-conditioned risk, the additional prior-lifetime correction moved lifetime fit by −0.0006 nats/version [−0.0014, +0.0003]. Its permanent utility reached 71.15% on 3,127 pairs in 235 files. The ordinal reference reached 74.27%. Full outcome and separate lifetime/order tables: https://github.com/doowacky/stylebench/blob/e40367b5cd99ba5c5f91fb4302da14c89a019fc5/bets/Dec012026-ffmpeg_anchored_hazard.org",
+      "revId": "1e0cce72c40d39108430dd07a9a41dd81805a4aa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
