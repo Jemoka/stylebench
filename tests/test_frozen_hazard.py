@@ -15,6 +15,8 @@ class TestFrozenHazard(unittest.TestCase):
         survive_after=clock.log_likelihood(risk,count+1,torch.zeros(4,dtype=torch.bool))
         torch.testing.assert_close(death.exp(),censor.exp()-survive_after.exp())
         probability=clock.probability_longer(risk,count)
+        restored=FrozenHazard.from_baseline(**clock.state_dict())
+        torch.testing.assert_close(restored.probability_longer(risk,count),probability)
         self.assertEqual(probability[0],1)
         self.assertTrue(torch.all(probability[1:]<probability[:-1]))
         (-death.mean()).backward()
