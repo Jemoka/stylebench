@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2744a94d_6e1bdbd5",
+        "filename": "stylebench/analysis/repository_bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T20:10:37Z",
+      "side": 1,
+      "message": "The predeclared comparison is complete. Seven project-specific fits averaged 67.3% held-out accuracy versus 64.8% for one shared fit on the same 574 within-function pairs across 58 files. The paired difference was +2.5 percentage points (95% interval −16.6 to +28.6), leaving the wager inconclusive. Verified the result independently from frozen scores and pair IDs. Tables, figure, and evidence: https://github.com/doowacky/stylebench/blob/df2a8304f6dc1918ca1aaaab153dbebdeaf9dc56/bets/Dec012026-codereference_pooled_vs_local.org",
+      "revId": "7e2f6325171010a330634505d339201bfb08fbe7",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
