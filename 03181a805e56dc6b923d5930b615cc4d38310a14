@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59e8624_2fe2dd13",
+        "filename": "stylebench/analysis/deadline_adjustment.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-01T17:55:30Z",
+      "side": 1,
+      "message": "On 3,127 later pairs across 235 mainline files, accuracy moved from 74.27% to 74.75% (paired +0.48 points, interval −0.11 to +1.23). In the prespecified final-year group the figures were 81.15% and 85.97%. https://github.com/doowacky/stylebench/blob/80cca4579f7e8e90c64aec0f6c31e8c2cf484434/bets/Dec012026-ffmpeg_calendar_deadline.org",
+      "revId": "03181a805e56dc6b923d5930b615cc4d38310a14",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
