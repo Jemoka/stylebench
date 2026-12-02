@@ -1,0 +1,49 @@
+{
+  "repository": "liballeg/allegro5",
+  "source_tip": "da4c871621967de44f9dc23ea67f84accbaad17a",
+  "dataset": "jemoka/codereference",
+  "dataset_revision": "abacb3f671c7eadc125751416ccceaaf2c827925",
+  "config": "liballeg__allegro5",
+  "hf_split": "train",
+  "archive_id": "7f1a2a00c90120cbacc12894f063dac632127366fdf32417dba0ebf0bf07c893",
+  "source": "hub",
+  "splits": {
+    "train": {
+      "from_year": 2000,
+      "through_year": 2009,
+      "start_seq": 0,
+      "stop_seq_exclusive": 5898,
+      "first_commit": "d94899aa0381f1e1b2f2ba6a63ed6e9a1bd98626",
+      "last_commit": "31356ac6b9f1885bc7828b7554e8c81c0f924890",
+      "commits": 5898,
+      "ordered_commit_sha256": "b3adecbb13f102727f506711c06da662f7d94ad0bdf2ec5e659838a7f690d13d",
+      "candidate_diffs": 101,
+      "candidate_files": 43
+    },
+    "dev": {
+      "from_year": 2010,
+      "through_year": 2012,
+      "start_seq": 5898,
+      "stop_seq_exclusive": 8454,
+      "first_commit": "bd081903795d2e2714692f7af5e34cbff8dd279b",
+      "last_commit": "bf5a0beb81d38ba0c3f2ddcbc9c5f125ff09199f",
+      "commits": 2556,
+      "ordered_commit_sha256": "af4a6dc781d1199bac770d965a51589166eac387583715061d213b68267bc869",
+      "candidate_diffs": 12,
+      "candidate_files": 8
+    },
+    "test": {
+      "from_year": 2013,
+      "through_year": 2022,
+      "start_seq": 8454,
+      "stop_seq_exclusive": 10535,
+      "first_commit": "26f97febb9c037dcbd5e4f93840857824323e367",
+      "last_commit": "634fdc89807c91be8174190ad5cf9e0bc55a25c2",
+      "commits": 2081,
+      "ordered_commit_sha256": "c613f7a43bbd1d7101124f97b7f33c4f2272475b91a4dc918a39c9942a6bb8b5",
+      "candidate_diffs": 10,
+      "candidate_files": 6
+    }
+  },
+  "candidate_index": "../candidates/liballeg--allegro5.json"
+}

@@ -1,0 +1,49 @@
+{
+  "repository": "openzfs/zfs",
+  "source_tip": "c1e51c55f5c6b17d6fd9a249b1a3ccb956a2e623",
+  "dataset": "jemoka/codereference",
+  "dataset_revision": "abacb3f671c7eadc125751416ccceaaf2c827925",
+  "config": "openzfs__zfs",
+  "hf_split": "train",
+  "archive_id": "68957646ac8f41955ba94ac8d5b364ffe3b9d43c974200e824286dd938f0b9e4",
+  "source": "hub",
+  "splits": {
+    "train": {
+      "from_year": 2008,
+      "through_year": 2017,
+      "start_seq": 0,
+      "stop_seq_exclusive": 2928,
+      "first_commit": "34dc7c2f2553220ebc6e29ca195fb6d57155f95f",
+      "last_commit": "390d679acdfa6a2498280a4dcd33b7600ace27ce",
+      "commits": 2928,
+      "ordered_commit_sha256": "4b938780b63747fa5ad29a27adb16344eb221f5801ac3d7e1283be54b2acaa6f",
+      "candidate_diffs": 52,
+      "candidate_files": 21
+    },
+    "dev": {
+      "from_year": 2018,
+      "through_year": 2019,
+      "start_seq": 2928,
+      "stop_seq_exclusive": 4245,
+      "first_commit": "0873bb6337452e3e028e40f5dad945b30deab185",
+      "last_commit": "82e996c2616af6254002065398de7cfb6929c4fd",
+      "commits": 1317,
+      "ordered_commit_sha256": "eb20680da8a0b337210642e4c5d9ef59241c802d306110be3ce36f3b042a0c1e",
+      "candidate_diffs": 4,
+      "candidate_files": 4
+    },
+    "test": {
+      "from_year": 2020,
+      "through_year": 2022,
+      "start_seq": 4245,
+      "stop_seq_exclusive": 6911,
+      "first_commit": "54007c791f74c4b0bc84d3837e5c4fbec6c9cfc8",
+      "last_commit": "c935fe2e9267b2ea6e3187e205aac019f5e0c83f",
+      "commits": 2666,
+      "ordered_commit_sha256": "b1599e1fcec8e41c26eb3d875fee056ba135b582c919cedf7992016b41b2e82b",
+      "candidate_diffs": 2,
+      "candidate_files": 2
+    }
+  },
+  "candidate_index": "../candidates/openzfs--zfs.json"
+}

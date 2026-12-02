@@ -1,0 +1,36 @@
+{
+  "train": [
+    {"left_birth_seq": 285, "edit_seq": 722, "right_end_seq": 3802, "lineage_id": "e3a9e4dd00fb72adc04919b20fef366809f242e619341e1cf48fdc2cf8a04de7", "path": "src/kdc/main.c"},
+    {"left_birth_seq": 2848, "edit_seq": 6223, "right_end_seq": 12897, "lineage_id": "b652c1772e471db6ce3916009ffc8986b1548a30592f92946f0ce43d519679b6", "path": "src/lib/gssapi/generic/util_token.c"},
+    {"left_birth_seq": 2848, "edit_seq": 6223, "right_end_seq": 12897, "lineage_id": "bd8dbc5d61503d39990487ce3a00f73b833cc919df99376b1209f9a3f9d0f741", "path": "src/lib/gssapi/generic/util_token.c"},
+    {"left_birth_seq": 4464, "edit_seq": 8311, "right_end_seq": 9813, "lineage_id": "b41103a26c6ac2d8581027af6d9e3809bb27922a1475c6702f4c3b81f1229074", "path": "src/appl/bsd/login.c"},
+    {"left_birth_seq": 4464, "edit_seq": 8311, "right_end_seq": 10392, "lineage_id": "0098284087d565545e3cf97d1849537e5d1d9799470ca8baa38dd353df1e3ba4", "path": "src/appl/bsd/login.c"},
+    {"left_birth_seq": 4578, "edit_seq": 8320, "right_end_seq": 11751, "lineage_id": "2c42832eba38e7f259f66395b72c1cba8453ea544bcb0f54e5f113b98861dad9", "path": "src/util/profile/prof_tree.c"},
+    {"left_birth_seq": 6350, "edit_seq": 7894, "right_end_seq": 9222, "lineage_id": "5a18ce122609660e846948fb8614da1e4fd89cb0087bfc1e0bcc0bb52d87c999", "path": "src/util/pty/open_slave.c"},
+    {"left_birth_seq": 6429, "edit_seq": 7950, "right_end_seq": 10124, "lineage_id": "7c80c0db2c54d7aa7d4b875217a90e3a2936645222a6f4519bd9399a0ff88159", "path": "src/appl/telnet/telnetd/sys_term.c"},
+    {"left_birth_seq": 6445, "edit_seq": 6733, "right_end_seq": 7694, "lineage_id": "c44e22993a80d815504cb1221f4fa558937bf6b56f3c88c88d94d43c2404cb72", "path": "src/util/pty/getpty.c"},
+    {"left_birth_seq": 6733, "edit_seq": 7694, "right_end_seq": 7896, "lineage_id": "c44e22993a80d815504cb1221f4fa558937bf6b56f3c88c88d94d43c2404cb72", "path": "src/util/pty/getpty.c"},
+    {"left_birth_seq": 6872, "edit_seq": 7860, "right_end_seq": 9659, "lineage_id": "a6fbc9be54ff56345411bdd6ce7770d2486c46165203fec4d9bb3a304e8f31dc", "path": "src/kadmin/dbutil/kadm5_create.c"},
+    {"left_birth_seq": 8024, "edit_seq": 9243, "right_end_seq": 10392, "lineage_id": "1981164be877fbecac5b204636a93f0d8f063f0eb4b5ca0d2d6ca8cb02e177d7", "path": "src/appl/bsd/kcmd.c"},
+    {"left_birth_seq": 8024, "edit_seq": 9243, "right_end_seq": 10392, "lineage_id": "29af0271b675f1b5f9ab158b502a0f1b13e1c105a99f06876581c28a1ddd4c10", "path": "src/appl/bsd/kcmd.c"},
+    {"left_birth_seq": 8311, "edit_seq": 9243, "right_end_seq": 10062, "lineage_id": "822ebf3457634bd17ad41204d7ea9c0db3fbfff289ccd95a7b054a67ba77007e", "path": "src/appl/bsd/login.c"},
+    {"left_birth_seq": 8311, "edit_seq": 11147, "right_end_seq": 12036, "lineage_id": "f27e540aad69a927b617549037fb17d915ac9c15b18aa199567887ec55c990c3", "path": "src/lib/rpc/svc_auth_gssapi.c"},
+    {"left_birth_seq": 9243, "edit_seq": 10062, "right_end_seq": 14682, "lineage_id": "822ebf3457634bd17ad41204d7ea9c0db3fbfff289ccd95a7b054a67ba77007e", "path": "src/appl/bsd/login.c"},
+    {"left_birth_seq": 10034, "edit_seq": 11609, "right_end_seq": 12606, "lineage_id": "910b620a94f75ff2e4e9a627cfbae2328fc1a3193c69b28487b8094d362dbe20", "path": "src/kadmin/server/ovsec_kadmd.c"},
+    {"left_birth_seq": 10530, "edit_seq": 11193, "right_end_seq": 13673, "lineage_id": "02a9a4b728f7dfb07aac9ee1a526530a2abe0d270ef7882d300f269bee8a15b9", "path": "src/lib/krb5/os/locate_kdc.c"},
+    {"left_birth_seq": 11306, "edit_seq": 12702, "right_end_seq": 14401, "lineage_id": "0e33e3205646969a37cdac8b4866a6720dd0b13583eb4ca333463d8167f3b5f8", "path": "src/lib/krb5/asn.1/asn1_get.c"},
+    {"left_birth_seq": 12047, "edit_seq": 12955, "right_end_seq": 14077, "lineage_id": "e6ad35dcf243d7fc1b8988481c17c56f4ac7b600c0b975bee84b56de1ec551ce", "path": "src/util/et/error_message.c"},
+    {"left_birth_seq": 12796, "edit_seq": 13565, "right_end_seq": 13762, "lineage_id": "703ea8b7c390cb895a5c8a539c228a028be936e9a18b10fff9b1b03a56bb146c", "path": "src/windows/identity/ui/notifier.c"},
+    {"left_birth_seq": 13584, "edit_seq": 13836, "right_end_seq": 14581, "lineage_id": "a5cf77b86173a94c5a93fa3b4356cbe3c0632d716673876e477b96f9c23c34ab", "path": "src/lib/krb5/os/sendto_kdc.c"}
+  ],
+  "dev": [
+    {"left_birth_seq": 15351, "edit_seq": 16267, "right_end_seq": 17443, "lineage_id": "0ed4451557a8f65601ede4be50de20ba43ddd13a82815c0c2fb718b5650b2747", "path": "src/kadmin/dbutil/dump.c"},
+    {"left_birth_seq": 15357, "edit_seq": 16820, "right_end_seq": 16869, "lineage_id": "54b8447ddc4f9602f4d04f0aaac938f48327e2118240f000de533ccbdc2aa7bd", "path": "src/lib/krb5/asn.1/asn1_encode.c"},
+    {"left_birth_seq": 15396, "edit_seq": 17526, "right_end_seq": 17694, "lineage_id": "11c81eebbea5700e4e0a775ea007c667fa717ba226bc538c5b997646cbddf4b2", "path": "src/kdc/fast_util.c"},
+    {"left_birth_seq": 15558, "edit_seq": 16267, "right_end_seq": 17445, "lineage_id": "910b620a94f75ff2e4e9a627cfbae2328fc1a3193c69b28487b8094d362dbe20", "path": "src/kadmin/server/ovsec_kadmd.c"}
+  ],
+  "test": [
+    {"left_birth_seq": 17747, "edit_seq": 18198, "right_end_seq": 18217, "lineage_id": "245e785a340a893963311cc487dfc11190628a8b8e91db816d1760c5d19f27fe", "path": "src/lib/kdb/kdb_log.c"},
+    {"left_birth_seq": 17788, "edit_seq": 18396, "right_end_seq": 19277, "lineage_id": "e36deacf516290c7b6a7e83219df8efd0c4b87e730bb313eaf6ff05fff2f9457", "path": "src/util/support/k5buf.c"}
+  ]
+}
