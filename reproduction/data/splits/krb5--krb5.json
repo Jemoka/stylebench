@@ -1,0 +1,49 @@
+{
+  "repository": "krb5/krb5",
+  "source_tip": "3ac253d3f8bfea87e6c28f8eaf20e81eb4365ad3",
+  "dataset": "jemoka/codereference",
+  "dataset_revision": "abacb3f671c7eadc125751416ccceaaf2c827925",
+  "config": "krb5__krb5",
+  "hf_split": "train",
+  "archive_id": "cb9dc4ee2ea17feba23dba778ae69fe31c7f781c60479c78898b5517f7e2beec",
+  "source": "hub",
+  "splits": {
+    "train": {
+      "from_year": 1987,
+      "through_year": 2008,
+      "start_seq": 0,
+      "stop_seq_exclusive": 14723,
+      "first_commit": "53f57434bf0a5e7dbcf54fd42afa630b46136902",
+      "last_commit": "02082d6f9342489007eb7ea0279f8149e9066300",
+      "commits": 14723,
+      "ordered_commit_sha256": "6539ab6a74190baedb9e4e91e93597489f0de5a286cd0694573e97ba64f98225",
+      "candidate_diffs": 22,
+      "candidate_files": 16
+    },
+    "dev": {
+      "from_year": 2009,
+      "through_year": 2012,
+      "start_seq": 14723,
+      "stop_seq_exclusive": 17700,
+      "first_commit": "1a56ea6a655b191ea2ecde21c57efe746d64c378",
+      "last_commit": "d26e137cac97399645f41b19270d565f5bd8192c",
+      "commits": 2977,
+      "ordered_commit_sha256": "b5592bb95ccb15d952129280e6302d158dc1fbf69351c438f4627d9ab6558100",
+      "candidate_diffs": 4,
+      "candidate_files": 4
+    },
+    "test": {
+      "from_year": 2013,
+      "through_year": 2022,
+      "start_seq": 17700,
+      "stop_seq_exclusive": 20004,
+      "first_commit": "02de9812378cf62293b4acbdaa5f1e13d9c38c6d",
+      "last_commit": "50b7ae4b971d2e7b9d16230de966ec5452a367c6",
+      "commits": 2304,
+      "ordered_commit_sha256": "95c121300d795eda5af9b36a722f77671aceecd6d70558df4d0357ea3243fe11",
+      "candidate_diffs": 2,
+      "candidate_files": 2
+    }
+  },
+  "candidate_index": "../candidates/krb5--krb5.json"
+}

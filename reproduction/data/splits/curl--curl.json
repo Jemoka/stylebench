@@ -1,0 +1,49 @@
+{
+  "repository": "curl/curl",
+  "source_tip": "cfbfb65047e85e6b08af65fe9cdbcf68e9ad496a",
+  "dataset": "jemoka/codereference",
+  "dataset_revision": "abacb3f671c7eadc125751416ccceaaf2c827925",
+  "config": "curl__curl",
+  "hf_split": "train",
+  "archive_id": "bdc3a6e7b6d3c357d7851e7977627fa31b1258e8e017037815ec5a421c065474",
+  "source": "hub",
+  "splits": {
+    "train": {
+      "from_year": 1999,
+      "through_year": 2015,
+      "start_seq": 0,
+      "stop_seq_exclusive": 20079,
+      "first_commit": "ae1912cb0d494b48d514d937826c9fe83ec96c4d",
+      "last_commit": "ddfa0d850b18c1ff17e5c6ebf44d23318f2bbdc0",
+      "commits": 20079,
+      "ordered_commit_sha256": "8c47acdccc89aa95ce23d053e4548671db90e08996d28a312421c65b015bef88",
+      "candidate_diffs": 414,
+      "candidate_files": 56
+    },
+    "dev": {
+      "from_year": 2016,
+      "through_year": 2018,
+      "start_seq": 20079,
+      "stop_seq_exclusive": 23772,
+      "first_commit": "1c9298ff1b6f861214768d645706fc74d417882c",
+      "last_commit": "47e95c89b7533865775cec3212d36c55db043627",
+      "commits": 3693,
+      "ordered_commit_sha256": "68d40be2e6471345694fde016ee915bcdde4a5d656eed771ae41ff693147bf4b",
+      "candidate_diffs": 39,
+      "candidate_files": 13
+    },
+    "test": {
+      "from_year": 2019,
+      "through_year": 2022,
+      "start_seq": 23772,
+      "stop_seq_exclusive": 29549,
+      "first_commit": "7bcca9345977669bce9fd52f85ac2b89ccf550ec",
+      "last_commit": "99327018cfae5fcf4ec75b7921383f4a5ee16e7f",
+      "commits": 5777,
+      "ordered_commit_sha256": "cd22d8356f11216ece06d2aac5e84b040685451b65ee39fe19a11e7ef4495413",
+      "candidate_diffs": 70,
+      "candidate_files": 24
+    }
+  },
+  "candidate_index": "../candidates/curl--curl.json"
+}

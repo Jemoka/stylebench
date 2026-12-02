@@ -1,0 +1,42 @@
+{
+  "repository": "RT-Thread/rt-thread",
+  "source_tip": "ece19e961aaa5484e1e48a398b9bc4a2e54f9ed9",
+  "dataset": "jemoka/codereference",
+  "dataset_revision": null,
+  "config": null,
+  "hf_split": null,
+  "archive_id": null,
+  "source": "git_pending_hub",
+  "splits": {
+    "train": {
+      "from_year": 2009,
+      "through_year": 2019,
+      "start_seq": 0,
+      "stop_seq_exclusive": 4769,
+      "first_commit": "80c72e66de0b00b1a6de3e3508366a4c3eee458d",
+      "last_commit": "93b50db41d18bd6b51d23e01f5ee457ca5e0fd12",
+      "commits": 4769,
+      "ordered_commit_sha256": "9daccb1e269c550667611cfdc789763cba89c0448daced9a3768341647c629c4"
+    },
+    "dev": {
+      "from_year": 2020,
+      "through_year": 2020,
+      "start_seq": 4769,
+      "stop_seq_exclusive": 5290,
+      "first_commit": "2e9e82fb63d2b1bc5be1095eac80106fbebb85e6",
+      "last_commit": "cbe92500d84c3867dc7eb34cc3dccc74fc91d7b9",
+      "commits": 521,
+      "ordered_commit_sha256": "8766d30595296bde7857b92942e95582be40f16f733a19a1f0b61f7235fba196"
+    },
+    "test": {
+      "from_year": 2021,
+      "through_year": 2022,
+      "start_seq": 5290,
+      "stop_seq_exclusive": 7144,
+      "first_commit": "efc536afec8ce985d8750b8e64a1b703e0e43c56",
+      "last_commit": "d35598104197ace74839e67fef6e4e215eea41a4",
+      "commits": 1854,
+      "ordered_commit_sha256": "1dacfb9b08aef37d1ce28f7f829cd35e10d473251b0eeb42467c4637e7c4cc15"
+    }
+  }
+}
