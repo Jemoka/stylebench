@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13249368_7116f408",
+        "filename": "stylebench/analysis/direct_winner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1039958
+      },
+      "writtenOn": "2026-12-02T03:34:31Z",
+      "side": 1,
+      "message": "The FFmpeg experiment is complete. On the 3,121 matched mainline pairs, direct winner fitting scored 73.40% and the frozen Cox→BT model scored 75.23%. The paired 95% interval for the difference was −1.78 to +5.50 percentage points. Protocol, checkpoint and reproduction commands are in the [wager record](https://github.com/doowacky/stylebench/blob/b3f5d8c830b9430fb500b02bbdb85990c0f932d3/bets/Dec012026-ffmpeg_direct_flip.org).",
+      "revId": "985542f3b087d36cab99b9d022662d34426b31ae",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
